@@ -1,11 +1,23 @@
 ---
 import { Image } from "astro:assets";
 import architectureImage from "../../assets/img/mediassist/architecture.png";
-import fdaRoutingImage from "../../assets/img/mediassist/fda-routing-detail.png";
-import nihResponseImage from "../../assets/img/mediassist/nih-grounded-response.png";
-import welcomeImage from "../../assets/img/mediassist/welcome.png";
+import welcomeImage from "../../assets/img/mediassist/01-welcome.png";
+import chatImage from "../../assets/img/mediassist/02-chat-and-suggestions.png";
+import sourceImage from "../../assets/img/mediassist/03-source-viewer.png";
+import noteImage from "../../assets/img/mediassist/04-appointment-note.png";
+import recordingImage from "../../assets/img/mediassist/05-voice-recording.png";
+import transcriptionImage from "../../assets/img/mediassist/06-ready-to-transcribe.png";
 import "../../styles/global.css";
 import "../../styles/mediassist.css";
+
+const productScreens = [
+  { image: welcomeImage, title: "Welcome" },
+  { image: chatImage, title: "Chat and suggestions" },
+  { image: sourceImage, title: "Source viewer" },
+  { image: noteImage, title: "Appointment note" },
+  { image: recordingImage, title: "Voice recording" },
+  { image: transcriptionImage, title: "Ready to transcribe" },
+];
 
 const stackGroups = [
   {
@@ -224,50 +236,16 @@ const jsonLd = {
           </a>
 
           <div class="phone-gallery">
-            <a href={welcomeImage.src} target="_blank" rel="noreferrer">
-              <figure>
-                <div class="phone-frame">
-                  <Image
-                    src={welcomeImage}
-                    alt="MediAssist mobile welcome screen with example clinical questions"
-                    widths={[320, 480, 640]}
-                    sizes="(max-width: 700px) 78vw, 30vw"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption><strong>Patient entry point</strong><span>Focused clinical query interface</span></figcaption>
-              </figure>
-            </a>
-
-            <a href={nihResponseImage.src} target="_blank" rel="noreferrer">
-              <figure>
-                <div class="phone-frame">
-                  <Image
-                    src={nihResponseImage}
-                    alt="MediAssist answer for a headache query grounded in the NIH condition authority"
-                    widths={[320, 480, 640]}
-                    sizes="(max-width: 700px) 78vw, 30vw"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption><strong>Grounded response</strong><span>Authority is visible with the answer</span></figcaption>
-              </figure>
-            </a>
-
-            <a href={fdaRoutingImage.src} target="_blank" rel="noreferrer">
-              <figure>
-                <div class="phone-frame">
-                  <Image
-                    src={fdaRoutingImage}
-                    alt="MediAssist response source panel showing FDA routing, drug entity classification, risk intent, and 96 percent confidence"
-                    widths={[320, 480, 640]}
-                    sizes="(max-width: 700px) 78vw, 30vw"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption><strong>Routing transparency</strong><span>FDA domain · risks intent · 96% confidence</span></figcaption>
-              </figure>
-            </a>
+            {productScreens.map((screen) => (
+              <button type="button" class="screen-trigger" data-screen-src={screen.image.src} data-screen-title={screen.title} aria-label={`Enlarge MediAssist ${screen.title}`}>
+                <figure>
+                  <div class="phone-frame">
+                    <Image src={screen.image} alt={`MediAssist: ${screen.title}`} widths={[320, 480, 640]} sizes="(max-width: 700px) 65vw, 240px" loading="lazy" />
+                  </div>
+                  <figcaption><strong>{screen.title}</strong><span>Click to enlarge</span></figcaption>
+                </figure>
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -370,6 +348,29 @@ const jsonLd = {
         <a href="/#work">Return to selected work <span>↗</span></a>
       </section>
     </main>
+
+    <dialog class="image-lightbox" id="screen-lightbox" aria-label="Enlarged MediAssist screenshot">
+      <button class="lightbox-close" type="button" aria-label="Close enlarged image">Close ×</button>
+      <figure><img src="" alt="" /><figcaption></figcaption></figure>
+    </dialog>
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>("#screen-lightbox");
+      const image = dialog?.querySelector("img");
+      document.querySelectorAll< HTMLButtonElement >("[data-screen-src]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!dialog || !image) return;
+          image.src = button.dataset.screenSrc || "";
+          image.alt = button.dataset.screenTitle || "MediAssist screenshot";
+          const caption = dialog.querySelector("figcaption");
+          if (caption) caption.textContent = image.alt;
+          dialog.showModal();
+        });
+      });
+      dialog?.querySelector("button")?.addEventListener("click", () => dialog.close());
+      dialog?.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    </script>
 
     <footer class="case-footer">
       <span>© {new Date().getFullYear()} Abdul Rafeh</span>
