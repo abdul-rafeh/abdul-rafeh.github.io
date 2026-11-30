@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import architectureImage from "../../assets/img/mediassist/architecture.png";
+import architectureImage from "../../assets/img/mediassist/architecture-animated.gif";
 import welcomeImage from "../../assets/img/mediassist/01-welcome.png";
 import chatImage from "../../assets/img/mediassist/02-chat-and-suggestions.png";
 import sourceImage from "../../assets/img/mediassist/03-source-viewer.png";
@@ -225,11 +225,11 @@ const jsonLd = {
             rel="noreferrer"
             aria-label="Open the MediAssist system architecture image at full size"
           >
-            <Image
-              src={architectureImage}
+            <img
+              src={architectureImage.src}
+              width={architectureImage.width}
+              height={architectureImage.height}
               alt="MediAssist system architecture showing the fail-closed guardrail, clinical routers, hybrid search, and authoritative FDA, NIH, and PubMed data sources"
-              widths={[640, 800]}
-              sizes="(max-width: 900px) calc(100vw - 36px), 1280px"
               loading="lazy"
             />
             <span><strong>System architecture</strong>Fail-closed orchestration and isolated retrieval</span>
