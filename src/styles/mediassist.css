@@ -371,7 +371,11 @@
 }
 
 .architecture-shot img {
+  display: block;
   width: 100%;
+  height: auto;
+  min-width: 0;
+  object-fit: contain;
   border: 1px solid #33465d;
 }
 
